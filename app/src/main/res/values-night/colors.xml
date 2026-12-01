@@ -1,0 +1,24 @@
+<resources>
+    <color name="launcher_bg">#FF1E3A5F</color>
+    <color name="bg">#FF101418</color>
+    <color name="card">#FF1B222B</color>
+    <color name="text">#FFE8EAED</color>
+    <color name="muted">#FF9AA4B2</color>
+    <color name="divider">#FF2A3442</color>
+    <color name="track">#FF2A3442</color>
+    <color name="primary">#FF4FD1C5</color>
+    <color name="on_primary">#FF0B1F1D</color>
+    <color name="secondary_btn">#FF2A3442</color>
+    <color name="good">#FF7CC46A</color>
+    <color name="good_bg">#FF1D3324</color>
+    <color name="good_fg">#FF8FD694</color>
+    <color name="bad">#FFFF6B6B</color>
+    <color name="bad_bg">#FF3A1C1F</color>
+    <color name="bad_fg">#FFFF8A80</color>
+    <color name="warn">#FFEF9F27</color>
+    <color name="warn_bg">#FF3A2A12</color>
+    <color name="warn_fg">#FFF5C26B</color>
+    <color name="blue">#FF5AA9F0</color>
+    <color name="neutral_bg">#FF2A3442</color>
+    <color name="neutral_fg">#FFC9D1DB</color>
+</resources>

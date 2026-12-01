@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AA Debug</string>
+    <string name="widget_description">Last drive and this week\'s Android Auto results</string>
+</resources>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #ffffff; }
+    .t { fill: #1f2328; } .m { fill: #59636e; }
+    .chip { fill: #eef1f4; stroke: #c9d1d9; }
+    .rsn { fill: #dcfce7; stroke: #16a34a; } .rsnT { fill: #14532d; }
+    .gone { fill: none; stroke: #dc2626; stroke-dasharray: 5 4; } .goneT { fill: #b91c1c; }
+    .ok { fill: #16a34a; } .bad { fill: #dc2626; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .t { fill: #e6edf3; } .m { fill: #9198a1; }
+      .chip { fill: #262c36; stroke: #3d444d; }
+      .rsn { fill: #12361f; stroke: #3fb950; } .rsnT { fill: #aff5b4; }
+      .gone { stroke: #f85149; } .goneT { fill: #ff7b72; }
+      .ok { fill: #3fb950; } .bad { fill: #f85149; }
+    }
+  </style>
+  <rect width="760" height="250" rx="8" class="bg"/>
+  <text x="20" y="28" class="t" font-size="17" font-weight="700">The car's 5 GHz Wi-Fi beacon, element by element</text>
+  <text x="20" y="48" class="m" font-size="13">Same access point, same channel. The only difference on a failed start is element 48 (RSN, the WPA2 security info).</text>
+
+  <!-- good row -->
+  <circle cx="28" cy="95" r="7" class="ok"/>
+  <text x="42" y="100" class="t" font-size="14" font-weight="600">Android Auto works</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="200" y="80" width="30" height="30" rx="5" class="chip"/><text x="215" y="100" class="t">0</text>
+    <rect x="234" y="80" width="30" height="30" rx="5" class="chip"/><text x="249" y="100" class="t">1</text>
+    <rect x="268" y="80" width="30" height="30" rx="5" class="chip"/><text x="283" y="100" class="t">7</text>
+    <rect x="302" y="80" width="30" height="30" rx="5" class="chip"/><text x="317" y="100" class="t">45</text>
+    <rect x="336" y="80" width="44" height="30" rx="5" class="rsn" stroke-width="2"/><text x="358" y="100" class="rsnT" font-weight="700">48</text>
+    <rect x="384" y="80" width="30" height="30" rx="5" class="chip"/><text x="399" y="100" class="t">59</text>
+    <rect x="418" y="80" width="30" height="30" rx="5" class="chip"/><text x="433" y="100" class="t">61</text>
+    <rect x="452" y="80" width="30" height="30" rx="5" class="chip"/><text x="467" y="100" class="t">107</text>
+    <rect x="486" y="80" width="30" height="30" rx="5" class="chip"/><text x="501" y="100" class="t">108</text>
+    <rect x="520" y="80" width="30" height="30" rx="5" class="chip"/><text x="535" y="100" class="t">127</text>
+    <rect x="554" y="80" width="30" height="30" rx="5" class="chip"/><text x="569" y="100" class="t">191</text>
+    <rect x="588" y="80" width="30" height="30" rx="5" class="chip"/><text x="603" y="100" class="t">192</text>
+    <rect x="622" y="80" width="30" height="30" rx="5" class="chip"/><text x="637" y="100" class="t">195</text>
+    <rect x="656" y="80" width="30" height="30" rx="5" class="chip"/><text x="671" y="100" class="t">199</text>
+    <rect x="690" y="80" width="30" height="30" rx="5" class="chip"/><text x="705" y="100" class="t">221</text>
+    <rect x="724" y="80" width="30" height="30" rx="5" class="chip"/><text x="739" y="100" class="t">221</text>
+  </g>
+  <text x="42" y="118" class="m" font-size="12">phone sees WPA2-PSK, joins</text>
+
+  <!-- bad row -->
+  <circle cx="28" cy="165" r="7" class="bad"/>
+  <text x="42" y="170" class="t" font-size="14" font-weight="600">Android Auto fails</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="200" y="150" width="30" height="30" rx="5" class="chip"/><text x="215" y="170" class="t">0</text>
+    <rect x="234" y="150" width="30" height="30" rx="5" class="chip"/><text x="249" y="170" class="t">1</text>
+    <rect x="268" y="150" width="30" height="30" rx="5" class="chip"/><text x="283" y="170" class="t">7</text>
+    <rect x="302" y="150" width="30" height="30" rx="5" class="chip"/><text x="317" y="170" class="t">45</text>
+    <rect x="336" y="150" width="44" height="30" rx="5" class="gone" stroke-width="2"/><text x="358" y="170" class="goneT" font-weight="700">48?</text>
+    <rect x="384" y="150" width="30" height="30" rx="5" class="chip"/><text x="399" y="170" class="t">59</text>
+    <rect x="418" y="150" width="30" height="30" rx="5" class="chip"/><text x="433" y="170" class="t">61</text>
+    <rect x="452" y="150" width="30" height="30" rx="5" class="chip"/><text x="467" y="170" class="t">107</text>
+    <rect x="486" y="150" width="30" height="30" rx="5" class="chip"/><text x="501" y="170" class="t">108</text>
+    <rect x="520" y="150" width="30" height="30" rx="5" class="chip"/><text x="535" y="170" class="t">127</text>
+    <rect x="554" y="150" width="30" height="30" rx="5" class="chip"/><text x="569" y="170" class="t">191</text>
+    <rect x="588" y="150" width="30" height="30" rx="5" class="chip"/><text x="603" y="170" class="t">192</text>
+    <rect x="622" y="150" width="30" height="30" rx="5" class="chip"/><text x="637" y="170" class="t">195</text>
+    <rect x="656" y="150" width="30" height="30" rx="5" class="chip"/><text x="671" y="170" class="t">199</text>
+    <rect x="690" y="150" width="30" height="30" rx="5" class="chip"/><text x="705" y="170" class="t">221</text>
+    <rect x="724" y="150" width="30" height="30" rx="5" class="chip"/><text x="739" y="170" class="t">221</text>
+  </g>
+  <text x="42" y="188" class="m" font-size="12">phone sees "WEP", never tries</text>
+
+  <text x="20" y="222" class="m" font-size="12">0 SSID · 1 rates · 7 country · 45 HT capabilities · 48 RSN (WPA2) · 61 HT operation · 191/192 VHT (802.11ac) · 221 vendor.</text>
+  <text x="20" y="240" class="m" font-size="12">The failed beacon still advertises 802.11ac (191/192), which real WEP can't do: the security element was left out, not changed.</text>
+</svg>

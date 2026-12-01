@@ -1,0 +1,99 @@
+# Builds and tests every push. A version tag (v0.3.0, v0.3.1-beta.1, …) also builds the signed
+# APK and publishes it as a GitHub Release, with a build-provenance attestation so anyone can
+# check the APK was built here from this exact commit:
+#   gh attestation verify AADebug-<version>.apk --repo <owner>/AADebug
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # create the release (tags only)
+      id-token: write        # build-provenance attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests and debug build
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - name: Check the APK has no internet permission
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$AAPT2" dump permissions app/build/outputs/apk/debug/app-debug.apk | tee permissions.txt
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::The APK requests INTERNET. AA Debug must never have network access."; exit 1
+          fi
+
+      - name: Tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $VERSION in app/build.gradle.kts"; exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Signed release build
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_B64: ${{ secrets.AADEBUG_KEYSTORE_B64 }}
+          AADEBUG_KEYSTORE_PASSWORD: ${{ secrets.AADEBUG_KEYSTORE_PASSWORD }}
+          AADEBUG_KEY_ALIAS: ${{ secrets.AADEBUG_KEY_ALIAS }}
+          AADEBUG_KEY_PASSWORD: ${{ secrets.AADEBUG_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::Signing secrets are not set"; exit 1; fi
+          export AADEBUG_KEYSTORE="$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_B64" | base64 -d > "$AADEBUG_KEYSTORE"
+          ./gradlew --no-daemon assembleRelease
+          rm -f "$AADEBUG_KEYSTORE"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${BT}apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          if "${BT}aapt2" dump permissions app/build/outputs/apk/release/app-release.apk | grep -q "android.permission.INTERNET"; then
+            echo "::error::Release APK requests INTERNET"; exit 1
+          fi
+          cp app/build/outputs/apk/release/app-release.apk "AADebug-$VERSION.apk"
+          sha256sum "AADebug-$VERSION.apk" > "AADebug-$VERSION.apk.sha256"
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: AADebug-${{ env.VERSION }}.apk
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRE=""; case "$VERSION" in *-*) PRE="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" "AADebug-$VERSION.apk" "AADebug-$VERSION.apk.sha256" \
+            --title "AA Debug $VERSION" --generate-notes $PRE
+
+      - name: Keep the debug APK and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk-and-reports
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/reports/tests/
+            app/build/report-preview/
+          retention-days: 14

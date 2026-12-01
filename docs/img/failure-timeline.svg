@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #ffffff; }
+    .t { fill: #1f2328; } .m { fill: #59636e; } .ax { stroke: #c9d1d9; }
+    .bt { fill: #3b82f6; } .bad { fill: #dc2626; } .good { fill: #16a34a; } .off { fill: #c9d1d9; }
+    .aa { fill: #7c3aed; } .tick { stroke: #59636e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .t { fill: #e6edf3; } .m { fill: #9198a1; } .ax { stroke: #3d444d; }
+      .bt { fill: #58a6ff; } .bad { fill: #f85149; } .good { fill: #3fb950; } .off { fill: #3d444d; }
+      .aa { fill: #a371f7; } .tick { stroke: #9198a1; }
+    }
+  </style>
+  <rect width="760" height="300" rx="8" class="bg"/>
+  <text x="20" y="28" class="t" font-size="17" font-weight="700">A typical failed start, and the restart that fixes it</text>
+  <text x="20" y="48" class="m" font-size="13">Pattern seen on every logged failure (timings vary from drive to drive).</text>
+
+  <!-- lanes -->
+  <text x="20" y="92" class="t" font-size="13" font-weight="600">Bluetooth</text>
+  <text x="20" y="137" class="t" font-size="13" font-weight="600">Car 5 GHz Wi-Fi</text>
+  <text x="20" y="182" class="t" font-size="13" font-weight="600">Phone on car Wi-Fi</text>
+  <text x="20" y="227" class="t" font-size="13" font-weight="600">Android Auto</text>
+
+  <!-- x: 0 s at 170, 1 px = 3 s, end ~ 740 -->
+  <rect x="170" y="78" width="168" height="20" rx="4" class="bt"/>
+  <rect x="338" y="78" width="56" height="20" rx="4" class="off"/>
+  <rect x="394" y="78" width="346" height="20" rx="4" class="bt"/>
+
+  <rect x="171" y="123" width="167" height="20" rx="4" class="bad"/>
+  <text x="180" y="138" fill="#fff" font-size="12" font-weight="600">no RSN → shows as "WEP"</text>
+  <rect x="338" y="123" width="40" height="20" rx="4" class="off"/>
+  <rect x="378" y="123" width="362" height="20" rx="4" class="good"/>
+  <text x="388" y="138" fill="#fff" font-size="12" font-weight="600">WPA2-PSK</text>
+
+  <text x="180" y="186" class="m" font-size="12">never even tries to join</text>
+  <rect x="404" y="168" width="336" height="20" rx="4" class="good"/>
+  <text x="414" y="183" fill="#fff" font-size="12" font-weight="600">joined 3–4 s after Bluetooth</text>
+
+  <text x="180" y="231" class="m" font-size="12">nothing on the car screen</text>
+  <rect x="410" y="213" width="330" height="20" rx="4" class="aa"/>
+  <text x="420" y="228" fill="#fff" font-size="12" font-weight="600">connected ~2 s later</text>
+
+  <!-- markers -->
+  <line x1="170" y1="66" x2="170" y2="246" class="tick" stroke-dasharray="3 3"/>
+  <text x="170" y="264" class="m" font-size="12" text-anchor="middle">car starts</text>
+  <line x1="338" y1="66" x2="338" y2="246" class="tick" stroke-dasharray="3 3"/>
+  <text x="338" y="264" class="m" font-size="12" text-anchor="middle">driver restarts the head unit</text>
+  <line x1="394" y1="66" x2="394" y2="246" class="tick" stroke-dasharray="3 3"/>
+  <text x="20" y="282" class="m" font-size="12">Left alone, the bad state did not clear (one drive: 7 minutes, no Android Auto).</text>
+</svg>

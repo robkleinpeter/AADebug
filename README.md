@@ -1,0 +1,172 @@
+# AA Debug
+
+**Find out why wireless Android Auto won't connect in your car.**
+
+AA Debug is a small Android app that records what your car's Wi-Fi and Bluetooth do every
+time you start the car, flags the moment something goes wrong, and turns each drive into a
+one-page report you can print or send to a dealer or manufacturer.
+
+It was built to chase down a real fault in a 2025 GMC Sierra, where the car's Wi-Fi sometimes
+comes up without its security information and the phone refuses to join. **[Read what it
+found →](docs/findings.md)**
+
+![Build](https://github.com/robkleinpeter/AADebug/actions/workflows/build.yml/badge.svg)
+
+<p>
+  <img src="docs/screenshots/main.png" width="230" alt="Main screen (SIMULATED data)">
+  <img src="docs/screenshots/recording-failed.png" width="230" alt="A failed start (SIMULATED data)">
+  <img src="docs/screenshots/main-dark.png" width="230" alt="Main screen in dark mode (SIMULATED data)">
+</p>
+
+*Screenshots use SIMULATED recordings.*
+
+## No internet access
+
+**AA Debug has no internet permission at all.** Android won't let it open any network
+connection, so nothing is ever uploaded, tracked or sent anywhere. Recordings stay on your
+phone. The only way one leaves is when **you** tap Share or Print, which hands the file to an
+app you pick (email, Drive, a printer).
+
+This is checked on every build: the GitHub build fails if the app ever asks for internet
+access. You can confirm it yourself on the phone under Settings > Apps > AA Debug >
+Permissions.
+
+## Is this for you?
+
+It's for you if:
+- your phone connects to the car over Bluetooth, but wireless Android Auto doesn't start, or
+  only starts sometimes;
+- restarting the car or its infotainment sometimes fixes it;
+- you want proof of what's happening, not guesses.
+
+It needs Android 13 or newer. It's been used with a Samsung Galaxy phone; other Android
+phones should work the same way.
+
+## What it does
+
+- **Starts by itself** when your phone connects to the car's Bluetooth, and stops a minute
+  after the car turns off. A notification shows while it records.
+- **Watches the car's Wi-Fi**: every few seconds it reads exactly what the car's Wi-Fi network
+  advertises (including its security settings) and logs it whenever it changes.
+- **Follows your phone**: when it joins the car's Wi-Fi, when Android Auto takes over audio,
+  Bluetooth changes, and signal strength and traffic while Android Auto runs.
+- **Alerts you** when the car's Wi-Fi comes up in the broken "WEP / no security" state, so you
+  know to restart the infotainment right away.
+- **Notification buttons** let you mark *Android Auto failed* or *Audio cut* the moment it
+  happens.
+- **Reports**: each drive becomes a one-page trip report with a timeline, what the car's Wi-Fi
+  advertised and why it matters. A case summary covers all your drives. Personal details
+  (network names, addresses, VIN, times of day) are hidden by default.
+- **Home-screen widget** with your last drive and the week's totals. Light and dark mode follow
+  your phone.
+
+## Install
+
+1. On your phone, open the [latest release](https://github.com/robkleinpeter/AADebug/releases/latest)
+   and download `AADebug-<version>.apk`.
+2. Open the file. Android will ask you to allow installs from your browser or file manager:
+   allow it for this install. Google Play Protect may warn about an app it hasn't scanned
+   before; choose to install anyway (or check the download first, below).
+3. Updates install over the top and keep your recordings.
+
+AA Debug isn't on the Play Store.
+
+### Check the download (optional)
+
+Each release lists a SHA-256 checksum, and every APK carries a GitHub build attestation
+proving it was built by this repository's GitHub Actions from the published source:
+
+```
+gh attestation verify AADebug-<version>.apk --repo robkleinpeter/AADebug
+```
+
+## Set up (about 2 minutes)
+
+Open the app and follow the **to do** list at the top:
+
+1. **Permissions:** nearby devices (to see the car's Bluetooth), location set to *Allow all the
+   time* (Android only shows Wi-Fi details to apps with location access; nothing leaves the
+   phone), and notifications.
+2. **Battery: Unrestricted**, so Android doesn't block the automatic start. On Samsung, also
+   add AA Debug to *Never sleeping apps*.
+3. **Car Bluetooth:** pick your car from your paired devices.
+4. **Car Wi-Fi name:** pick the car's Wi-Fi network (connect Android Auto once, or type its
+   exact name).
+5. **Wi-Fi scan throttling off** (recommended): Settings > Developer options > *Wi-Fi scan
+   throttling*. Android otherwise limits apps to 4 scans per 2 minutes, which hides short
+   events. The app checks this for you.
+
+Optional, under **Car & report details**:
+- **Test condition:** if you're comparing a car setting (for example GM's *Quick Start-up*), name
+  it and set ON or OFF to match the car. Every recording is labeled with it, and the case summary
+  compares the two.
+- Vehicle, head-unit software version and VIN for the reports. The VIN is hidden on reports
+  unless you choose to show it.
+
+## Using it
+
+Just drive. Recording starts and stops on its own.
+
+- If Android Auto doesn't start, tap **AA failed** on the notification, then restart the
+  infotainment (see below). The recording keeps going and captures the recovery.
+- If audio drops out, tap **Audio cut** right away.
+- If you get the **"Car Wi-Fi is in the bad state"** alert, restart the infotainment.
+
+Open a recording to see what happened, or tap **Print / PDF** for the trip report. **Share all**
+exports every recording as a zip, for example to send to someone helping you.
+
+### Restarting the infotainment
+
+| Car | How to restart the infotainment |
+|---|---|
+| Many GM vehicles (GMC, Chevrolet, Cadillac, Buick with Google built-in) | Hold the steering-wheel **End Call** button for about 10 seconds |
+| Anything else | Turn the car fully off (open and close the driver's door so it really powers down), wait a minute, start it again |
+
+Know the method for your car? Please open an issue or pull request to add it.
+
+### Reading a result
+
+| Shown as | Means |
+|---|---|
+| **Android Auto connected** | Worked normally. |
+| **Android Auto failed at start; connected only after a head-unit restart** | Didn't connect until the car or infotainment was restarted. Counts as a failure. |
+| **Android Auto connected after the car Wi-Fi recovered on its own** | The fault showed but cleared without a restart. |
+| **Android Auto did not connect** | Never connected during the recording. |
+| **WEP / no RSN** (red) | The car's 5 GHz Wi-Fi was advertising itself without its security information. Android won't join it. This is the car's fault, not the phone's. |
+| **WPA2** (green) | The car's Wi-Fi looked normal. |
+| **SIMULATED** | Generated test data, not a real drive. |
+
+## Build from source
+
+You need JDK 17 and the Android SDK (platform 36). Then:
+
+```
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The debug APK lands in `app/build/outputs/apk/debug/`. Tests run on simulated recordings
+(`SimDrives`) on a normal JVM; no phone is needed. Trip reports from the tests are saved to
+`app/build/report-preview/` so you can open them in a browser.
+
+Releases are built and signed only by GitHub Actions (`.github/workflows/build.yml`): pushing
+a tag `vX.Y.Z` that matches `versionName` builds, checks, signs and publishes it.
+
+How it works, briefly:
+- `RecorderService`: the foreground service that records (scans, Bluetooth, Wi-Fi state).
+- `BeaconParser`: decodes the Wi-Fi beacon's security (RSN/WPA) elements and labels them.
+- `Summarizer`: turns a recording into the outcome and wording shown everywhere.
+- `Report`: builds the printable trip report and case summary (HTML, printed through Android).
+
+Recordings are JSON Lines, one event per line, in the app's own storage
+(`Android/data/com.aadebug.recorder/files/sessions/`).
+
+## Disclaimer
+
+AA Debug is an independent project. It isn't affiliated with, endorsed by or connected to
+Google, General Motors, Samsung or any car maker. Android Auto is a trademark of Google LLC;
+other names are trademarks of their owners. Use it at your own risk; it only observes, it
+doesn't change anything in your car or phone settings.
+
+## License
+
+[MIT](LICENSE)
