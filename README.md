@@ -13,12 +13,12 @@ found →](docs/findings.md)**
 ![Build](https://github.com/robkleinpeter/AADebug/actions/workflows/build.yml/badge.svg)
 
 <p>
-  <img src="docs/screenshots/main.png" width="230" alt="Main screen (SIMULATED data)">
-  <img src="docs/screenshots/recording-failed.png" width="230" alt="A failed start (SIMULATED data)">
-  <img src="docs/screenshots/main-dark.png" width="230" alt="Main screen in dark mode (SIMULATED data)">
+  <img src="docs/screenshots/main.png" width="380" alt="Main screen with five recordings (SIMULATED data)">
+  &nbsp;
+  <img src="docs/screenshots/recording-failed.png" width="380" alt="A failed start: the car's 5 GHz Wi-Fi had no security element until the head unit restarted (SIMULATED data)">
 </p>
 
-*Screenshots use SIMULATED recordings.*
+*All screenshots use SIMULATED recordings. [More below](#screenshots).*
 
 ## No internet access
 
@@ -60,6 +60,46 @@ phones should work the same way.
 - **Home-screen widget** with your last drive and the week's totals. Light and dark mode follow
   your phone.
 
+## What it can and can't tell you
+
+**It names these automatically** (alert, verdict or a red label):
+- the car's 5 GHz Wi-Fi advertising broken or missing security: no security element ("WEP"),
+  open, old WPA, or a malformed element;
+- the phone never joining the car's Wi-Fi;
+- the phone joining the car's Wi-Fi but Android Auto never taking over, which points past Wi-Fi
+  at Android Auto or the head unit's software;
+- Android Auto connecting only after a restart, or after the fault cleared on its own.
+
+**It records these, but leaves the reading to you** (they're in the timeline and the report):
+- Wi-Fi join failures, step by step, such as a rejected password or a failed handshake;
+- Bluetooth connects, drops and audio-profile changes at any point in a drive;
+- the car's Wi-Fi changing channel or band, or disappearing mid-drive;
+- signal strength, link speed and traffic every second while Android Auto runs, lined up with
+  your *Audio cut* marks;
+- phone-side settings that interfere: scan throttling, battery saver, doze.
+
+**It can't see:**
+- **Inside Android Auto.** Once the phone is on the car's Wi-Fi, Android Auto's own connection
+  is invisible to other apps. A crash or protocol failure shows only as "joined, but no Android
+  Auto".
+- **Inside the head unit.** Only what it broadcasts over Wi-Fi and Bluetooth.
+- **Wired Android Auto**, and the **6 GHz** Wi-Fi band.
+
+In practice it splits a problem into "the car's Wi-Fi", "the phone joining", "Bluetooth" or
+"Android Auto itself", which tells you who needs to fix it.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/main-dark.png" width="380" alt="Main screen in dark mode (SIMULATED data)">
+  &nbsp;
+  <img src="docs/screenshots/widget.png" width="380" alt="Home-screen widget: last drive and the week's totals (SIMULATED data)">
+</p>
+
+A printed trip report (SIMULATED drive). Each drive gets one; a case summary covers them all:
+
+<img src="docs/screenshots/report.png" width="780" alt="Printed trip report for a failed start (SIMULATED data)">
+
 ## Install
 
 1. On your phone, open the [latest release](https://github.com/robkleinpeter/AADebug/releases/latest)
@@ -73,8 +113,9 @@ AA Debug isn't on the Play Store.
 
 ### Check the download (optional)
 
-Each release lists a SHA-256 checksum, and every APK carries a GitHub build attestation
-proving it was built by this repository's GitHub Actions from the published source:
+Each release lists a SHA-256 checksum. Releases published since the repository went public also
+carry a GitHub build attestation, proving the APK was built by this repository's GitHub Actions
+from the published source:
 
 ```
 gh attestation verify AADebug-<version>.apk --repo robkleinpeter/AADebug
@@ -122,7 +163,7 @@ exports every recording as a zip, for example to send to someone helping you.
 | Many GM vehicles (GMC, Chevrolet, Cadillac, Buick with Google built-in) | Hold the steering-wheel **End Call** button for about 10 seconds |
 | Anything else | Turn the car fully off (open and close the driver's door so it really powers down), wait a minute, start it again |
 
-Know the method for your car? Please open an issue or pull request to add it.
+Know the method for your car? Add it with a [car report](https://github.com/robkleinpeter/AADebug/issues/new?template=report-your-car.yml).
 
 ### Reading a result
 
@@ -135,6 +176,13 @@ Know the method for your car? Please open an issue or pull request to add it.
 | **WEP / no RSN** (red) | The car's 5 GHz Wi-Fi was advertising itself without its security information. Android won't join it. This is the car's fault, not the phone's. |
 | **WPA2** (green) | The car's Wi-Fi looked normal. |
 | **SIMULATED** | Generated test data, not a real drive. |
+
+## Seen it in your car?
+
+Please file a **[car report](https://github.com/robkleinpeter/AADebug/issues/new?template=report-your-car.yml)**, whether AA Debug
+found the same fault or something different. Reports from many owners, with vehicle and
+head-unit versions, are what get a manufacturer to act. Don't attach recordings or anything with
+your network names, addresses or VIN; the report form asks only for what's needed.
 
 ## Build from source
 

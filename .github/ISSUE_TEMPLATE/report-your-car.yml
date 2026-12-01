@@ -1,0 +1,83 @@
+name: Report your car
+description: Tell us how wireless Android Auto behaves in your car, with or without AA Debug.
+title: "[Car report] <year make model>"
+labels: ["car report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding your car. Reports from many owners, with vehicle and head-unit
+        versions, are what get a manufacturer to act.
+
+        **Please don't paste recordings, screenshots of Wi-Fi lists, network names, MAC addresses
+        or your VIN.** This form only asks for what's needed, and this page is public.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Year, make, model and trim.
+      placeholder: 2025 GMC Sierra 1500
+    validations:
+      required: true
+  - type: input
+    id: headunit
+    attributes:
+      label: Head-unit software version
+      description: From the car's Settings > About (often "Build number" or "Software version"). Leave blank if you can't find it.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S25+, Android 16
+    validations:
+      required: true
+  - type: input
+    id: aa
+    attributes:
+      label: Android Auto version (optional)
+      description: Phone Settings > Apps > Android Auto.
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does wireless Android Auto fail to start?
+      options:
+        - Rarely (less than 1 in 10 starts)
+        - Sometimes (1 in 10 to 1 in 3)
+        - Often (more than 1 in 3)
+        - Almost always
+        - Never, it works (still useful to report)
+    validations:
+      required: true
+  - type: textarea
+    id: pattern
+    attributes:
+      label: When does it fail?
+      description: Anything that seems to make a difference, e.g. a remote-start or quick-start setting, how long the car sat, other phones.
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did AA Debug show on a failed start?
+      options:
+        - "Car 5 GHz Wi-Fi: WEP / no RSN (the security element missing)"
+        - Phone never joined the car's Wi-Fi, but the Wi-Fi looked normal (WPA2)
+        - Phone joined the car's Wi-Fi but Android Auto never started
+        - Something else (describe below)
+        - I haven't used AA Debug
+    validations:
+      required: true
+  - type: input
+    id: restart
+    attributes:
+      label: How do you restart the infotainment in this car?
+      description: Goes into the README's table for other owners.
+      placeholder: Hold the steering-wheel End Call button about 10 seconds
+  - type: input
+    id: appversion
+    attributes:
+      label: AA Debug version (if used)
+      description: Shown at the bottom of the app's main screen.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Dealer visits, software updates that changed things, audio dropouts, etc.

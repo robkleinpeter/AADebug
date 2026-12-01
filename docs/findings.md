@@ -81,7 +81,8 @@ Model `gminfo37`, Android 12 (Android Automotive), security patch 2025-06-05, bu
 `full_gminfo37_gb-user 12 W231E-Y181.3.2-SIHM22B-499.3 231 release-keys`.
 
 If your GM vehicle has a different build and does (or doesn't) show this fault, that's very
-useful to know.
+useful to know: please file a
+[car report](https://github.com/robkleinpeter/AADebug/issues/new?template=report-your-car.yml).
 
 ## Open questions
 

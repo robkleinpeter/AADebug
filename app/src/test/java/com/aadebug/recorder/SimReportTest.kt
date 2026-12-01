@@ -21,7 +21,7 @@ class SimReportTest {
     private val recovered = rec(SimDrives.recoveredOnItsOwn())
 
     private val opts = Report.Options(hideDetails = true, vehicle = SimDrives.VEHICLE,
-        headUnit = SimDrives.HEAD_UNIT, vin = "SIMVIN00000000000", appVersion = "test")
+        headUnit = SimDrives.HEAD_UNIT, vin = "SIMVIN00000000000", appVersion = "(example)")
 
     private fun save(name: String, html: String): String {
         File("build/report-preview").apply { mkdirs() }.resolve(name).writeText(html)

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: What AA Debug found (the original case)
+    url: https://github.com/robkleinpeter/AADebug/blob/main/docs/findings.md
+    about: Read the findings before reporting, to compare your car.
