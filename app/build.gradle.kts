@@ -33,8 +33,8 @@ android {
         applicationId = "com.aadebug.recorder"
         minSdk = 33
         targetSdk = 36
-        versionCode = 16
-        versionName = "0.3.1"
+        versionCode = 17
+        versionName = "0.3.2"
         buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
     }
 
