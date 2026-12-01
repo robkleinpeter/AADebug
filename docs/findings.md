@@ -41,7 +41,7 @@ show the car's 5 GHz network as **WEP** while the 2.4 GHz one still shows WPA2.
 
 ![The car's 5 GHz beacon on a good start and on a failed start: identical except element 48 (RSN) is missing](img/beacon-good-vs-bad.svg)
 
-- **4 failed starts out of 8** with Quick Start-up ON have been recorded in detail. All 4 had
+- **5 failed starts out of 11** with Quick Start-up ON have been recorded in detail. All 5 had
   the same fault; **no failure has had any other cause**.
 - On a failed start, the 5 GHz beacon is **identical** to a good one except that element 48
   (RSN) is missing. The beacon still sets the Privacy bit and still advertises 802.11ac
@@ -88,10 +88,11 @@ useful to know: please file a
 
 - **For GM:** was the access point actually running without security, or only leaving the RSN
   element out of its beacons? Either way, a current Android phone won't join it.
-- **Does it depend on how long the car sat?** An early hint, small sample: starts after the
-  truck had been off for more than a day all worked, and the failures came after it had been
-  off for minutes to hours. That would fit Quick Start-up waking the head unit from standby
-  rather than starting it fresh.
+- **Does it depend on how long the car sat?** Mixed so far, and the sample is small. Starts after
+  the truck sat 15 hours or more have all worked, and so did two quick restarts after 1–2
+  minutes. Every failure came after the truck had been off somewhere between 3 minutes and 11
+  hours. If that holds, it would fit Quick Start-up resuming the head unit from a standby state
+  instead of starting it fresh.
 - **Is any of it on the phone side?** A test is running with Android's Wi-Fi scan throttling
   on and off, and with the app not scanning at all, to rule that out.
 
