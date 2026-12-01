@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -72,8 +72,9 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "AADebug-$VERSION.apk"
           sha256sum "AADebug-$VERSION.apk" > "AADebug-$VERSION.apk.sha256"
 
+      # GitHub only allows attestations on public repos (or Enterprise plans): skipped while private.
       - name: Attest build provenance
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && github.event.repository.visibility == 'public'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: AADebug-${{ env.VERSION }}.apk
