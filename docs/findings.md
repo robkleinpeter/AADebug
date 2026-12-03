@@ -8,7 +8,7 @@ at. It's ongoing: the numbers below are updated as testing continues.
 > reports, dates, times, network names and addresses are not published. Screenshots and
 > examples elsewhere in this repo use **SIMULATED** data.
 
-*Last updated: December 2026.*
+*Last updated: December 3, 2026.*
 
 ## The short version
 
@@ -29,6 +29,28 @@ network back as normal WPA2, and Android Auto connects within seconds.
 
 Every failure logged so far has looked exactly like this. As far as the evidence goes, this is
 a fault in the car's infotainment software, not the phone.
+
+## GM's bulletin on this problem
+
+GM has acknowledged the symptom in a dealer bulletin: Preliminary Information **PIT6545A**,
+"Wireless Phone Projection Intermittently Fails to Connect" (September 2026).
+
+- **Covers:** 2022–2026 Sierra and Silverado 1500; 2024–2026 Sierra and Silverado 2500/3500
+  HD; 2022–2024 Tahoe, Suburban, Yukon and Yukon XL; 2022–2025 Hummer EV; 2024–2025 Corvette.
+  North America, option code IOK.
+- **Symptom it describes:** the phone pairs and connects over Bluetooth, but wireless
+  Android Auto or Apple CarPlay intermittently fails to connect and can't be connected manually.
+- **What it says:** the cause is a software anomaly. An ignition key cycle recovers the
+  connection, and no parts should be replaced. Engineering is still investigating the root
+  cause, and a full service bulletin is to follow.
+
+**How it fits these findings:** the symptom and the recovery are the same as in this case.
+The bulletin doesn't name a cause, and the recordings here show one: on a failed start, the
+car's 5 GHz network is missing its security (RSN) element. A phone won't join a network that
+looks like WEP, iPhones included, which fits the bulletin covering CarPlay as well as Android
+Auto.
+
+If you take your vehicle to a dealer for this, mention the bulletin by number.
 
 ## Does your car do this?
 
@@ -86,13 +108,16 @@ useful to know: please file a
 
 ## Open questions
 
-- **For GM:** was the access point actually running without security, or only leaving the RSN
+- **For GM:** is the missing RSN element the "software anomaly" in bulletin PIT6545A? And was
+  the access point actually running without security, or only leaving the RSN
   element out of its beacons? Either way, a current Android phone won't join it.
 - **Does it depend on how long the car sat?** Mixed so far, and the sample is small. Starts after
   the truck sat 15 hours or more have all worked, and so did two quick restarts after 1–2
   minutes. Every failure came after the truck had been off somewhere between 3 minutes and 11
   hours. If that holds, it would fit Quick Start-up resuming the head unit from a standby state
-  instead of starting it fresh.
+  instead of starting it fresh. It would also mean the bulletin's key cycle might not always
+  clear the fault with Quick Start-up ON, while a full infotainment restart has cleared it every
+  time so far.
 - **Is any of it on the phone side?** A test is running with Android's Wi-Fi scan throttling
   on and off, and with the app not scanning at all, to rule that out.
 
