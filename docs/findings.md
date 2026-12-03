@@ -33,7 +33,8 @@ a fault in the car's infotainment software, not the phone.
 ## GM's bulletin on this problem
 
 GM has acknowledged the symptom in a dealer bulletin: Preliminary Information **PIT6545A**,
-"Wireless Phone Projection Intermittently Fails to Connect" (September 2026).
+"Wireless Phone Projection Intermittently Fails to Connect" (September 2026). Thanks to
+Reddit user u/TheDadJokeKing for sharing it.
 
 - **Covers:** 2022–2026 Sierra and Silverado 1500; 2024–2026 Sierra and Silverado 2500/3500
   HD; 2022–2024 Tahoe, Suburban, Yukon and Yukon XL; 2022–2025 Hummer EV; 2024–2025 Corvette.
