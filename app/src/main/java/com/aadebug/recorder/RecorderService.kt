@@ -31,6 +31,9 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.VibratorManager
 import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
@@ -246,6 +249,7 @@ class RecorderService : Service() {
             stopSelf()
             return
         }
+        if (reason in setOf("user_app", "notification_stop", "widget_stop")) buzz(Feedback.STOPPED_BUZZ)
         write("session_end") {
             put("reason", reason)
             put("scanOk", scanOk)
@@ -674,10 +678,25 @@ class RecorderService : Service() {
         markText = when (kind) {
             "aa_ok" -> "you marked: AA worked"
             "aa_fail" -> "you marked: AA failed"
-            "audio_cut" -> "audio cuts marked: $audioCuts"
+            "audio_cut" -> "✓ audio cut marked ($audioCuts so far)"
             else -> "marked $kind"
         }
         refreshNotification()
+        // Feedback for a tap from anywhere (app, widget, notification): buzz once it's written.
+        buzz(Feedback.MARKED_BUZZ)
+        if (kind == "audio_cut") AaWidget.flash(this, Feedback.AUDIO_CUT_MARKED)
+    }
+
+    /**
+     * Vibrates as a notification would, so it follows the phone's own vibration settings
+     * (silent / Do Not Disturb / vibration off = no buzz).
+     */
+    private fun buzz(pattern: LongArray) {
+        try {
+            getSystemService(VibratorManager::class.java).defaultVibrator.vibrate(
+                VibrationEffect.createWaveform(pattern, -1),
+                VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION))
+        } catch (_: Exception) { }
     }
 
     private fun heartbeat() {

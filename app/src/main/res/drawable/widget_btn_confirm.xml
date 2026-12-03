@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget button right after a tap was carried out (shown for a couple of seconds). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/confirm" />
+    <corners android:radius="14dp" />
+</shape>

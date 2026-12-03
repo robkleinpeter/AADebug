@@ -54,6 +54,12 @@
             android:name=".SessionActivity"
             android:exported="false" />
 
+        <activity
+
+            android:name=".EventLogActivity"
+
+            android:exported="false" />
+
         <service
             android:name=".RecorderService"
             android:exported="false"

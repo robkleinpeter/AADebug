@@ -11,6 +11,9 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.StateListDrawable
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -99,20 +102,64 @@ fun LinearLayout.pills(vararg p: TextView) {
     addView(row, lp(0, context))
 }
 
-class Btn(val label: String, val primary: Boolean = false, val onClick: () -> Unit)
+/** [weight] 1 = share the row equally; 0 = only as wide as its label (e.g. the small Stop). */
+class Btn(val label: String, val primary: Boolean = false, val weight: Float = 1f, val onClick: (TextView) -> Unit)
 
-/** Equal-width rounded buttons in a row (primary = filled accent). */
+/**
+ * Every button's press feedback (owner, 2026-12-03: "make sure it's obvious I clicked it",
+ * while driving): a clearly brighter color while pressed that fades out after release, a small
+ * shrink, and a haptic tick.
+ */
+fun Context.pressFeedback(v: View, normal: Int, pressed: Int, radiusDp: Int = 14) {
+    v.background = StateListDrawable().apply {
+        setExitFadeDuration(300)
+        addState(intArrayOf(android.R.attr.state_pressed), rounded(pressed, radiusDp))
+        addState(intArrayOf(), rounded(normal, radiusDp))
+    }
+    v.isClickable = true
+    v.setOnTouchListener { view, e ->
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                view.animate().scaleX(0.94f).scaleY(0.94f).setDuration(60).start()
+                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).setDuration(140).start()
+        }
+        false
+    }
+}
+
+/**
+ * After an action is done: the button turns green and says so for [Feedback.FLASH_MS], then goes
+ * back. The widget does the same (AaWidget.flash).
+ */
+fun TextView.flash(confirmation: String) {
+    val label = text
+    val bg = background
+    val fg = currentTextColor
+    text = confirmation
+    background = context.rounded(context.c(R.color.confirm), 14)
+    setTextColor(context.c(R.color.on_confirm))
+    isEnabled = false
+    postDelayed({ text = label; background = bg; setTextColor(fg); isEnabled = true }, Feedback.FLASH_MS)
+}
+
+/** Rounded buttons in a row (primary = filled accent; weight 0 = narrow). */
 fun LinearLayout.buttons(vararg b: Btn, topDp: Int = 10) {
     val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, context.dp(topDp), 0, 0) }
     b.forEachIndexed { i, btn ->
         val t = context.text(btn.label, 14.5f, if (btn.primary) R.color.on_primary else R.color.text, bold = true).apply {
             gravity = Gravity.CENTER
-            setPadding(context.dp(6), context.dp(11), context.dp(6), context.dp(11))
-            background = context.pressable(context.rounded(context.c(if (btn.primary) R.color.primary else R.color.secondary_btn), 14))
-            isClickable = true
-            setOnClickListener { btn.onClick() }
+            val side = if (btn.weight == 0f) 20 else 6
+            setPadding(context.dp(side), context.dp(16), context.dp(side), context.dp(16))
+            context.pressFeedback(this,
+                context.c(if (btn.primary) R.color.primary else R.color.secondary_btn),
+                context.c(if (btn.primary) R.color.primary_pressed else R.color.secondary_pressed))
+            setOnClickListener { btn.onClick(this) }
         }
-        row.addView(t, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (i > 0) marginStart = context.dp(8) })
+        val lp = if (btn.weight == 0f) LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            else LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, btn.weight)
+        row.addView(t, lp.apply { if (i > 0) marginStart = context.dp(8) })
     }
     addView(row, lp(0, context))
 }

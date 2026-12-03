@@ -85,8 +85,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           PRE=""; case "$VERSION" in *-*) PRE="--prerelease";; esac
+          # Release notes = this version's section of CHANGELOG.md (GitHub's commit list if none).
+          awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md || true
+          if [ -s notes.md ]; then NOTES=(--notes-file notes.md); else NOTES=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" "AADebug-$VERSION.apk" "AADebug-$VERSION.apk.sha256" \
-            --title "AA Debug $VERSION" --generate-notes $PRE
+            --title "AA Debug $VERSION" "${NOTES[@]}" $PRE
 
       - name: Keep the debug APK and test reports
         if: always()

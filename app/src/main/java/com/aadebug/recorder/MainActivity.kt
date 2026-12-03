@@ -115,9 +115,11 @@ class MainActivity : Activity() {
         sv.setPadding(0, dp(6), 0, 0)
         statusView = sv
         if (running) {
+            // Same layout as the widget: small Stop on the left, the button you need mid-drive
+            // taking the rest. The recorder vibrates once the mark is written (any source).
             hero.buttons(
-                Btn("Stop", primary = true) { RecorderService.stop(this, "user_app"); ui.postDelayed({ rebuild() }, 500) },
-                Btn("Mark audio cut") { RecorderService.mark(this, "audio_cut"); Toast.makeText(this, "Audio cut marked", Toast.LENGTH_SHORT).show() },
+                Btn("Stop", weight = 0f) { RecorderService.stop(this, "user_app"); ui.postDelayed({ rebuild() }, 500) },
+                Btn(Feedback.MARK_AUDIO_CUT, primary = true) { b -> RecorderService.mark(this, "audio_cut"); b.flash(Feedback.AUDIO_CUT_MARKED) },
             )
         } else {
             hero.buttons(

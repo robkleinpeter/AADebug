@@ -52,11 +52,16 @@ phones should work the same way.
   Bluetooth changes, and signal strength and traffic while Android Auto runs.
 - **Alerts you** when the car's Wi-Fi comes up in the broken "WEP / no security" state, so you
   know to restart the infotainment right away.
-- **Notification buttons** let you mark *Android Auto failed* or *Audio cut* the moment it
-  happens.
+- **Mark it as it happens**: *Android Auto failed* or *Audio cut* from the notification, and
+  *Stop* / *Mark audio cut* on the widget and the app's main screen while recording. Each tap
+  turns the button green and vibrates (if your phone's vibration is on), so you know it
+  registered without looking twice.
 - **Reports**: each drive becomes a one-page trip report with a timeline, what the car's Wi-Fi
   advertised and why it matters. A case summary covers all your drives. Personal details
   (network names, addresses, VIN, times of day) are hidden by default.
+- **Event log**: every event of a recording, in order, in plain English, with each Wi-Fi
+  beacon decoded element by element. It's the raw data made readable (not a report), and you
+  can share it as a single HTML file that opens in any browser.
 - **Home-screen widget** with your last drive and the week's totals. Light and dark mode follow
   your phone.
 
@@ -101,6 +106,8 @@ A printed trip report (SIMULATED drive). Each drive gets one; a case summary cov
 <img src="docs/screenshots/report.png" width="780" alt="Printed trip report for a failed start (SIMULATED data)">
 
 ## Install
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 1. On your phone, open the [latest release](https://github.com/robkleinpeter/AADebug/releases/latest)
    and download `AADebug-<version>.apk`.
@@ -150,10 +157,12 @@ Just drive. Recording starts and stops on its own.
 
 - If Android Auto doesn't start, tap **AA failed** on the notification, then restart the
   infotainment (see below). The recording keeps going and captures the recovery.
-- If audio drops out, tap **Audio cut** right away.
+- If audio drops out, tap **Audio cut** on the notification or **Mark audio cut** on the widget
+  right away.
 - If you get the **"Car Wi-Fi is in the bad state"** alert, restart the infotainment.
 
-Open a recording to see what happened, or tap **Print / PDF** for the trip report. **Share all**
+Open a recording to see what happened, tap **Print / PDF** for the trip report, or open its
+**Event log** to see every event. **Share all**
 exports every recording as a zip, for example to send to someone helping you.
 
 ### Restarting the infotainment

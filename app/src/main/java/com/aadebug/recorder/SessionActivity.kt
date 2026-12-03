@@ -16,11 +16,9 @@ import java.util.Locale
 /**
  * One recording (direction A): verdict card, the same timeline and key moments the printed
  * report uses (Report.timelineData / keyMomentRows), the 5 GHz beacon, audio cuts, actions,
- * and the raw timeline + beacon snapshots folded away at the bottom.
+ * and a link to the readable event log (EventLogActivity).
  */
 class SessionActivity : Activity() {
-
-    private var showRaw = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -122,17 +120,10 @@ class SessionActivity : Activity() {
             km.addView(r)
         }
 
-        // ---- Raw detail (folded)
-        val raw = c.card(onClick = { showRaw = !showRaw; build() })
-        raw.addLine((if (showRaw) "▴  " else "▾  ") + "Full timeline and beacon snapshots", 15f, bold = true, bottomDp = 0)
-        if (showRaw) {
-            val snaps = Summarizer.beaconSnapshots(lines)
-            raw.addLine("Beacon snapshots", 13.5f, R.color.muted, bold = true).setPadding(0, dp(10), 0, dp(4))
-            if (snaps.isEmpty()) raw.addLine("None captured.", 13f, R.color.muted)
-            snaps.forEach { raw.addLine(it + "\n", 11f, mono = true).setTextIsSelectable(true) }
-            raw.addLine("Timeline", 13.5f, R.color.muted, bold = true).setPadding(0, dp(10), 0, dp(4))
-            raw.addLine(Summarizer.timeline(lines), 11f, mono = true).setTextIsSelectable(true)
-        }
+        // ---- Event log: every event in plain English (replaces the old raw-timeline fold)
+        val log = c.card(onClick = { startActivity(android.content.Intent(this, EventLogActivity::class.java).putExtra("path", f.absolutePath)) })
+        log.addLine("Event log  ›", 15f, bold = true, bottomDp = 2)
+        log.addLine("Every event in this recording, in order, in plain English, with each beacon decoded. Not a report: the raw data made readable.", 13f, R.color.muted, bottomDp = 0)
 
         val env = lines.firstOrNull()?.let { try { JSONObject(it).optJSONObject("env") } catch (_: Exception) { null } }
         c.addLine("${f.name} · ${s.events} events · ${f.length() / 1024} KB\nRecorded with AA Debug ${Summarizer.recordedWith(env).ifEmpty { "?" }}",

@@ -16,6 +16,11 @@ import java.util.Locale
  * line the app shows) and the last-7-days counts from Summarizer.stats. Colors are resource
  * references, so the launcher resolves them for light/dark mode itself.
  *
+ * While recording, the counts make way for two buttons: a small Stop on the left and Mark audio
+ * cut taking the rest (owner's layout, 2026-12-03). The launcher shows them brighter while
+ * pressed (selector drawables); once the recorder has actually done it, [flash] turns the
+ * button green with a confirmation for a couple of seconds, and the recorder vibrates.
+ *
  * Refreshed when a recording starts or ends, when the app opens, and every 30 minutes.
  */
 class AaWidget : AppWidgetProvider() {
@@ -25,6 +30,17 @@ class AaWidget : AppWidgetProvider() {
     }
 
     companion object {
+        @Volatile private var flashText: String? = null
+        @Volatile private var flashUntil = 0L
+
+        /** Show [text] on the audio button in green for [Feedback.FLASH_MS], then go back to normal. */
+        fun flash(ctx: Context, text: String) {
+            flashText = text
+            flashUntil = System.currentTimeMillis() + Feedback.FLASH_MS
+            refresh(ctx)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ refresh(ctx) }, Feedback.FLASH_MS + 50)
+        }
+
         fun refresh(ctx: Context) {
             try {
                 val mgr = AppWidgetManager.getInstance(ctx)
@@ -74,6 +90,23 @@ class AaWidget : AppWidgetProvider() {
             tile(R.id.widget_n_drives, R.id.widget_l_drives, st.drives, "drive", "drives", false)
             tile(R.id.widget_n_failed, R.id.widget_l_failed, st.failedStarts, "failed start", "failed starts", true)
             tile(R.id.widget_n_cuts, R.id.widget_l_cuts, st.audioCuts, "audio cut", "audio cuts", true)
+
+            // Recording: Stop + Mark audio cut replace the counts.
+            val rec = RecorderService.running
+            v.setViewVisibility(R.id.widget_stats_box, if (rec) android.view.View.GONE else android.view.View.VISIBLE)
+            v.setViewVisibility(R.id.widget_actions, if (rec) android.view.View.VISIBLE else android.view.View.GONE)
+            if (rec) {
+                val flashing = System.currentTimeMillis() < flashUntil
+                v.setTextViewText(R.id.widget_audio, if (flashing) flashText else Feedback.MARK_AUDIO_CUT)
+                v.setInt(R.id.widget_audio, "setBackgroundResource", if (flashing) R.drawable.widget_btn_confirm else R.drawable.widget_btn_primary)
+                v.setColorStateList(R.id.widget_audio, "setTextColor", if (flashing) R.color.on_confirm else R.color.on_primary)
+                v.setOnClickPendingIntent(R.id.widget_audio, PendingIntent.getService(ctx, 31,
+                    Intent(ctx, RecorderService::class.java).setAction(RecorderService.ACTION_MARK).putExtra(RecorderService.EXTRA_MARK, "audio_cut"),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+                v.setOnClickPendingIntent(R.id.widget_stop, PendingIntent.getService(ctx, 32,
+                    Intent(ctx, RecorderService::class.java).setAction(RecorderService.ACTION_STOP).putExtra(RecorderService.EXTRA_REASON, "widget_stop"),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            }
 
             v.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(ctx, 30,
                 Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),

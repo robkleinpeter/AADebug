@@ -232,7 +232,7 @@ th { background: #f1efe8; }
         recording -> "Still recording"
         cutOff -> "App closed mid-recording"
         reason == "truck_bt_disconnected" -> "Car turned off"
-        reason == "notification_stop" || reason == "user_app" -> "Stopped by you"
+        reason == "notification_stop" || reason == "user_app" || reason == "widget_stop" -> "Stopped by you"
         reason == "max_duration" -> "4-hour limit"
         else -> reason ?: "?"
     }

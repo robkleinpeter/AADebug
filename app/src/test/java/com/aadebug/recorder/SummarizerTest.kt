@@ -85,12 +85,12 @@ class SummarizerTest {
         assertTrue(snaps[1].contains("→ WPA2-PSK"))
     }
 
-    @Test fun timelineFormatsEveryEvent() {
-        val t = Summarizer.timeline(badThenRecovered).lines()
+    @Test fun eventLogLinesForEveryEvent() {
+        val t = EventLog.text(badThenRecovered).lines()
         assertEquals(badThenRecovered.size, t.size)
-        assertEquals("    3.0s  SCAN  5G 02:00:5e:10:00:05 ch149/80MHz -50dBm WEP / no RSN  ✗ BAD  [beacon captured]", t[1])
-        assertEquals("  101.0s  WIFI  COMPLETED ExampleCar  0MHz 0dBm [TRUCK]", t[5])
-        assertTrue(t.none { it.contains("{") })   // every type has a formatter
+        assertEquals("     +3s  Car Wi-Fi     Car 5 GHz Wi-Fi seen: WEP / no RSN ✗ Android Auto can't join this · ch 149 · 80 MHz · -50 dBm · beacon captured", t[1])
+        assertEquals(" +1m 41s  Phone Wi-Fi   Phone joined the car's Wi-Fi (ExampleCar · 0 MHz · 0 dBm · 0 Mbps)", t[5])
+        assertTrue(t.none { it.contains("{") || it.contains("Unrecognized") })   // every type has a wording
     }
 
     /** Recordings from v0.1.2 to v0.2.1: a value but no name, all GM Quick Start-up labels. */
@@ -104,8 +104,8 @@ class SummarizerTest {
         ))
         assertEquals("Quick Start-up: OFF → ON (changed during recording)", changed.conditionLine())
 
-        assertEquals("    5.0s  NOTE  you changed the label: Quick Start-up: ON",
-            Summarizer.timeline(listOf(ev(5_000, "quick_start", "value" to "on"))))
+        assertEquals("     +5s  You           You changed the test condition: Quick Start-up: ON",
+            EventLog.text(listOf(ev(5_000, "quick_start", "value" to "on"))))
     }
 
     @Test fun genericConditionLabel() {
@@ -115,8 +115,8 @@ class SummarizerTest {
         ))
         assertEquals("Remote start: OFF → ON (changed during recording)", named.conditionLine())
         assertEquals("OFF → ON (changed during recording)", named.conditionValueText())
-        assertEquals("    5.0s  NOTE  you changed the label: Remote start: ON",
-            Summarizer.timeline(listOf(ev(5_000, "quick_start", "value" to "on", "name" to "Remote start"))))
+        assertEquals("     +5s  You           You changed the test condition: Remote start: ON",
+            EventLog.text(listOf(ev(5_000, "quick_start", "value" to "on", "name" to "Remote start"))))
 
         // A user who never named one.
         val unnamed = Summarizer.summarize(listOf(ev(0, "session_start", "trigger" to "bt_acl", "quickStart" to "unset", "conditionName" to "")))

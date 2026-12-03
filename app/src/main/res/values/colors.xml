@@ -22,4 +22,9 @@
     <color name="blue">#FF378ADD</color>
     <color name="neutral_bg">#FFECEAE4</color>
     <color name="neutral_fg">#FF444441</color>
+    <!-- Button feedback: brighter while pressed, green flash once an action is done. -->
+    <color name="primary_pressed">#FF3A78C2</color>
+    <color name="secondary_pressed">#FFC9C5BA</color>
+    <color name="confirm">#FF2E9E44</color>
+    <color name="on_confirm">#FFFFFFFF</color>
 </resources>
